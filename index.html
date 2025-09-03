@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barre de navigation responsive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav" role="navigation" aria-label="Navigation principale">
+    <div class="nav__inner">
+      <a href="#" class="brand">
+        <span class="brand__logo" aria-hidden="true">DST</span>
+        <span class="brand__name">Direction des Services Topogragiques</span>
+      </a>
+
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="sr-only">Ouvrir le menu</span>
+      </button>
+
+      <div id="menu" class="menu">
+        <a href="index.php">Accueil</a>
+        <a href="lt.html">Levés Topographiques</a>
+        <a href="sig.html">Cartographie et SIG</a>
+        <a href="gfc.html">Gestion foncière et cadastrale</a>
+        <a href="cat.html">Conseils et assistance technique</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+        <div class="cta">
+          <a class="btn btn--ghost" href="#login">Se connecter</a>
+          <a class="btn btn--accent" href="#demarrer">Commencer</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Exemple de barre de navigation responsive</h1>
+      <p>
+        Redimensionnez la fenêtre pour voir le passage mobile/desktop. Sur mobile, utilisez le bouton hamburger pour ouvrir/fermer le menu.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Accessibilité + ouverture/fermeture du menu en mobile
+    const toggle = document.querySelector('.nav__toggle');
+    const menu = document.getElementById('menu');
+
+    const openMenu = (open) => {
+      menu.style.display = open ? 'flex' : '';
+      toggle.setAttribute('aria-expanded', String(open));
+      // changer l'icône
+      toggle.innerHTML = open
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    };
+
+    toggle?.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      openMenu(!isOpen);
+    });
+
+    // Fermer le menu quand on clique un lien (mobile)
+    menu.addEventListener('click', (e) => {
+      if(e.target.tagName === 'A' && window.matchMedia('(max-width: 879px)').matches){
+        openMenu(false);
+      }
+    });
+
+    // Fermer si on passe en desktop
+    const mq = window.matchMedia('(min-width: 880px)');
+    mq.addEventListener('change', (e)=>{
+      if(e.matches){
+        menu.style.display = '';
+        toggle.setAttribute('aria-expanded','false');
+        toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      }
+    });
+  </script>
+</body>
+</html>
